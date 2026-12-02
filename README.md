@@ -64,25 +64,18 @@ npm run preview  # servir el build
 
 ### Conexión con el backend
 
-Las URLs de producción se definen en `.env.production` (versionado, solo URLs
-públicas, sin secretos):
+Crea un `.env` en tu máquina (no se versiona; Git lo ignora) con las URLs del
+backend:
 
 ```env
 VITE_API_URL=https://waiky-nest.site/api
 VITE_RUTAS_API_URL=http://31.220.72.2:8080/api  # backend Java (catálogo y mapa)
 ```
 
-Para desarrollo local puedes crear un `.env` (no versionado, ignorado por Git)
-y sobrescribir esas variables, por ejemplo apuntando a `localhost`:
-
-```env
-VITE_API_URL=http://localhost:8000/api
-VITE_RUTAS_API_URL=http://localhost:8080/api
-```
-
-Si no hay ninguna variable definida, se usan `http://localhost:8000/api` y
-`http://localhost:8080/api` como valores por defecto. Hay un `.env.example` con
-todas las variables disponibles, incluidos los tokens opcionales del mapa.
+El repositorio **solo versiona `.env.example`** como plantilla, nunca el `.env`
+real ni tokens. Si no hay `.env`, se usan `http://localhost:8000/api` y
+`http://localhost:8080/api` como valores por defecto. Los tokens opcionales del
+mapa también van en tu `.env` local.
 
 El cableado está en `src/app/dependencies.ts`: todos los repositorios son
 implementaciones HTTP (`src/data/http/repositories.ts`) que llaman a los
