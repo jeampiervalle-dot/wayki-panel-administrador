@@ -64,14 +64,23 @@ npm run preview  # servir el build
 
 ### Conexión con el backend
 
-La URL se define en `.env` (versionado, sin secretos):
+Las URLs de producción se definen en `.env.production` (versionado, solo URLs
+públicas, sin secretos):
 
 ```env
-VITE_API_URL=https://waiky-nest.site/api # Backend Django
+VITE_API_URL=https://waiky-nest.site/api
 VITE_RUTAS_API_URL=http://31.220.72.2:8080/api  # backend Java (catálogo y mapa)
 ```
 
-Si no hay `.env`, se usan `http://localhost:8000/api` y
+Para desarrollo local puedes crear un `.env` (no versionado, ignorado por Git)
+y sobrescribir esas variables, por ejemplo apuntando a `localhost`:
+
+```env
+VITE_API_URL=http://localhost:8000/api
+VITE_RUTAS_API_URL=http://localhost:8080/api
+```
+
+Si no hay ninguna variable definida, se usan `http://localhost:8000/api` y
 `http://localhost:8080/api` como valores por defecto. Hay un `.env.example` con
 todas las variables disponibles, incluidos los tokens opcionales del mapa.
 
